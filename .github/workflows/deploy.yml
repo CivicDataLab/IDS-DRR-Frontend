@@ -6,8 +6,8 @@ name: Deploy
 #   push to dev / branding-updated  -> "development" -> :dev,  branding@dev  -> smoke (dev), rollback on failure
 #   push to main / branding-released -> "production"  -> :prod, branding@main -> smoke (prod, read-only), rollback on failure
 #
-# Production: the environment needs a required reviewer, so every prod deploy
-# waits for approval.
+# Production: the production-approval environment needs a required reviewer, so
+# every prod deploy waits for one approval.
 #
 # NEXT_PUBLIC_* values are baked into the client bundle at build time (so they
 # are public), and come from the selected environment's variables.
@@ -61,9 +61,20 @@ jobs:
             { echo environment=development; echo tag=dev; echo "ref=$REF"; echo branding_ref=dev; } >> "$GITHUB_OUTPUT"
           fi
 
+  # One approval per run: the production-approval environment has the required
+  # reviewer; the production environment (secrets, vars) has none, so build,
+  # deploy and rollback do not each prompt.
+  approve:
+    name: Approve
+    needs: target
+    runs-on: ubuntu-latest
+    environment: ${{ needs.target.outputs.environment }}-approval
+    steps:
+      - run: echo "Deploying to ${{ needs.target.outputs.environment }}"
+
   build-and-push:
     name: Build & push image
-    needs: target
+    needs: [target, approve]
     runs-on: ubuntu-latest
     environment: ${{ needs.target.outputs.environment }}
     outputs:
@@ -118,7 +129,6 @@ jobs:
     needs: [target, build-and-push]
     if: vars.COMPOSE_SERVICE != ''
     runs-on: ubuntu-latest
-    # Production: required reviewer on this environment gates the deploy.
     environment: ${{ needs.target.outputs.environment }}
     steps:
       - name: Pull & restart on host
