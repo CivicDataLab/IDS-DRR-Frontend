@@ -148,12 +148,17 @@ jobs:
             [ -n "$running" ] && sudo docker tag "$running" "$IMAGE:rollback"
             sudo IMAGE_TAG="$ENV_TAG" docker compose pull "$SERVICE"
             sudo IMAGE_TAG="$ENV_TAG" docker compose up -d --no-build "$SERVICE"
-            # Fail the deploy (and trigger rollback) if the site does not come back.
+            # Fail the deploy, restoring the previous image first, if the site does not come back.
             for i in $(seq 1 30); do
               curl -fsS -m 5 -o /dev/null http://127.0.0.1:3000/en && ok=1 && break
               sleep 5
             done
-            [ "${ok:-}" = 1 ] || { echo "frontend unhealthy after deploy"; exit 1; }
+            if [ "${ok:-}" != 1 ]; then
+              echo "frontend unhealthy after deploy: restoring the previous image"
+              sudo docker tag "$IMAGE:rollback" "$IMAGE:$ENV_TAG"
+              sudo IMAGE_TAG="$ENV_TAG" docker compose up -d --no-build "$SERVICE"
+              exit 1
+            fi
             sudo docker image prune -f
             sudo docker logout ghcr.io
         env:
