@@ -24,12 +24,13 @@ import {
   type State,
 } from '@/config/graphql/analaytics-queries';
 import { getFactorRole } from '@/lib/analytics/factor-role';
-import { getRootIndicatorSlug } from '@/lib/analytics/root-indicator';
-import { getFactorNameBySlug, getLatestDate } from '@/lib/analytics/utils';
+import { findIndicatorInCategoryTree } from '@/lib/analytics/indicator-tree';
 import {
   hasSubDistrictSupport,
   isModuleViewEnabled,
 } from '@/lib/analytics/module-config';
+import { getRootIndicatorSlug } from '@/lib/analytics/root-indicator';
+import { getFactorNameBySlug, getLatestDate } from '@/lib/analytics/utils';
 import { GraphQL } from '@/lib/api';
 import { ANALYTICS_VIEWS } from '@/lib/routes';
 import { type JsonScalar } from '@/lib/types';
@@ -163,6 +164,23 @@ export function AnalyticsMainLayout() {
     refetchOnReconnect: false,
   });
 
+  // An unknown ?indicator= slug is replaced with the composite the API
+  // returns (the top of this tree), so a renamed composite still works.
+  useEffect(() => {
+    const categories = indicatorsByCategoryData.data?.indicatorsByCategory;
+    const slug = searchParams.get('indicator');
+    if (!categories?.length || !slug) return;
+    if (findIndicatorInCategoryTree(categories, slug)) return;
+    const composite = categories[0].slug;
+    if (composite && composite !== slug) {
+      setIndicatorParam(composite, { shallow: true });
+    }
+  }, [
+    indicatorsByCategoryData.data?.indicatorsByCategory,
+    searchParams,
+    setIndicatorParam,
+  ]);
+
   const monthlyGovtResponseIndicators = React.useMemo(() => {
     const categories =
       indicatorsByCategoryData?.data?.indicatorsByCategory || [];
@@ -205,8 +223,11 @@ export function AnalyticsMainLayout() {
 
   useEffect(() => {
     if (!view || view === 'map') return;
+    // Only map, chart, and table are real views. Anything else, including a
+    // view the module turns off, is replaced with the map.
     if (
-      isModuleViewEnabled(stateSlug, analyticsModule, view as 'chart' | 'table')
+      (view === 'chart' || view === 'table') &&
+      isModuleViewEnabled(stateSlug, analyticsModule, view)
     ) {
       return;
     }
