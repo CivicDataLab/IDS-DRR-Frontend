@@ -3,7 +3,7 @@ name: Deploy
 # Build the image (with the branding package baked in), push it to GHCR, deploy
 # to the target EC2 host over SSH, and gate on the QA smoke suite.
 #
-#   push to dev / branding-updated  -> "development" -> :dev,  branding@dev  -> smoke (dev), rollback on failure
+#   push to staging / branding-updated  -> "preview" -> :preview,  branding@staging  -> smoke (preview), rollback on failure
 #   push to main / branding-released -> "production"  -> :prod, branding@main -> smoke (prod, read-only), rollback on failure
 #
 # Production: the production-approval environment needs a required reviewer, so
@@ -18,9 +18,9 @@ name: Deploy
 
 on:
   push:
-    branches: [dev, main]
-  # Sent by the branding repo: branding-updated on push to dev, branding-released
-  # on push to main. Both run on the default branch (dev), so the target is
+    branches: [staging, main]
+  # Sent by the branding repo: branding-updated on push to staging, branding-released
+  # on push to main. Both run on the default branch (staging), so the target is
   # derived from the event type below.
   repository_dispatch:
     types: [branding-updated, branding-released]
@@ -29,8 +29,8 @@ on:
       target:
         description: Environment to deploy (main branch image for production)
         type: choice
-        options: [development, production]
-        default: development
+        options: [preview, production]
+        default: preview
 
 permissions:
   contents: read
@@ -38,7 +38,7 @@ permissions:
 
 concurrency:
   # One deploy at a time per environment (a main push and a branding-released must not overlap).
-  group: deploy-${{ (github.ref == 'refs/heads/main' || github.event.action == 'branding-released' || inputs.target == 'production') && 'prod' || 'dev' }}
+  group: deploy-${{ (github.ref == 'refs/heads/main' || github.event.action == 'branding-released' || inputs.target == 'production') && 'prod' || 'preview' }}
   cancel-in-progress: false
 
 jobs:
@@ -59,7 +59,7 @@ jobs:
           if [ "$PROD" = true ]; then
             { echo environment=production; echo tag=prod; echo ref=main; echo branding_ref=main; } >> "$GITHUB_OUTPUT"
           else
-            { echo environment=development; echo tag=dev; echo "ref=$REF"; echo branding_ref=dev; } >> "$GITHUB_OUTPUT"
+            { echo environment=preview; echo tag=preview; echo "ref=$REF"; echo branding_ref=staging; } >> "$GITHUB_OUTPUT"
           fi
 
   # One approval per run: the production-approval environment has the required
@@ -83,7 +83,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          # A branding-released / dispatch run starts on dev; build main for prod.
+          # A branding-released / dispatch run starts on staging; build main for prod.
           ref: ${{ needs.target.outputs.ref }}
           path: IDS-DRR-Frontend
 
@@ -185,7 +185,7 @@ jobs:
           workflow_file_name: dispatch.yml
           ref: main
           wait_interval_seconds: 30
-          client_payload: '{"scope":"smoke","target_env":"${{ needs.target.outputs.tag == ''prod'' && ''prod'' || ''dev'' }}"}'
+          client_payload: '{"scope":"smoke","target_env":"${{ needs.target.outputs.tag == ''prod'' && ''prod'' || ''preview'' }}"}'
 
   rollback:
     name: Roll back
