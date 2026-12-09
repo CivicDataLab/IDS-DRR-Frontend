@@ -71,6 +71,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.5,
       });
     }
+
+    if (features.glossary) {
+      entries.push({
+        url: `${siteUrl}/${locale}${routes.glossary}`,
+        lastModified,
+        changeFrequency: 'monthly',
+        priority: 0.5,
+      });
+    }
   }
 
   if (features.datasets) {
@@ -95,5 +104,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  return entries;
+  // Next writes <loc> as raw text. A query "&" must be "&amp;" or the XML is invalid.
+  return entries.map((entry) => ({
+    ...entry,
+    url: entry.url.replaceAll('&', '&amp;'),
+  }));
 }
