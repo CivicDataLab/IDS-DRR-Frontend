@@ -9,7 +9,7 @@ jest.mock('@/lib/state-map-config', () => ({
 }));
 
 jest.mock('@/config/site', () => ({
-  features: { datasets: true, aboutUs: true, privacyPolicy: true, glossary: false },
+  features: { datasets: true, aboutUs: true, privacyPolicy: true, glossary: true },
   locales: ['en'],
   siteUrl: 'https://example.com',
   states: [
@@ -35,17 +35,20 @@ describe('sitemap', () => {
 
     expect(urls).toContain('https://example.com/en/');
     expect(urls).toContain('https://example.com/en/active-state');
-    expect(urls.some((url) => url.includes('/active-state/flood/analytics'))).toBe(
-      true
+    expect(urls).toContain(
+      'https://example.com/en/active-state/flood/analytics/?indicator=risk-score&amp;view=map'
     );
     expect(urls).not.toEqual(
       expect.arrayContaining([
         expect.stringContaining('/draft-state/flood/analytics'),
       ])
     );
-    expect(urls).toContain('https://example.com/en/datasets?size=5&page=1&sort=recent');
+    expect(urls).toContain(
+      'https://example.com/en/datasets?size=5&amp;page=1&amp;sort=recent'
+    );
     expect(urls).toContain('https://example.com/en/about-us');
     expect(urls).toContain('https://example.com/en/privacy-policy');
+    expect(urls).toContain('https://example.com/en/glossary');
     expect(urls).toContain('https://example.com/en/datasets/dataset-1');
   });
 });
