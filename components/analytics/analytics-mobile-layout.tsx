@@ -124,11 +124,8 @@ export function AnalyticsMobileLayout({
   React.useEffect(() => {
     if (!view || view === 'map' || view === 'more') return;
     if (
-      isModuleViewEnabled(
-        currentSelectedState.slug,
-        analyticsModule,
-        view as 'chart' | 'table'
-      )
+      (view === 'chart' || view === 'table') &&
+      isModuleViewEnabled(currentSelectedState.slug, analyticsModule, view)
     ) {
       return;
     }

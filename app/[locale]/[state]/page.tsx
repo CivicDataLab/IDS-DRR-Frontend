@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { useModuleHubStats } from '@/hooks/use-module-hub-stats';
 import { useStateName } from '@/hooks/use-state-name';
 import { IconArrowRight, IconInfoCircle } from '@tabler/icons-react';
@@ -12,7 +12,6 @@ import { Tag, Text } from 'opub-ui';
 
 import { states } from '@/config/site';
 import { routes } from '@/lib/routes';
-import NotFound from '../not-found';
 
 function ModuleHubCard({
   stateSlug,
@@ -79,9 +78,7 @@ export default function StatePage() {
   const stateName = useStateName();
   const state = states.find((s) => s.slug === params.state);
 
-  if (!state) {
-    return <NotFound />;
-  }
+  if (!state) notFound();
 
   return (
     <div className="p-10 px-4 md:px-20 ">
