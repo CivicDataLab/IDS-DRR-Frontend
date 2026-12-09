@@ -119,6 +119,7 @@ jobs:
             NEXT_PUBLIC_TIME_PERIOD=${{ vars.NEXT_PUBLIC_TIME_PERIOD }}
             NEXT_PUBLIC_GOOGLE_ANALYTICS_APP_ID=${{ vars.NEXT_PUBLIC_GOOGLE_ANALYTICS_APP_ID }}
             NEXT_PUBLIC_DOWNLOAD_REPORT_LINK=${{ vars.NEXT_PUBLIC_DOWNLOAD_REPORT_LINK }}
+            SITE_URL=${{ vars.SITE_URL }}
           tags: |
             ${{ steps.meta.outputs.image }}:${{ needs.target.outputs.tag }}
             ${{ steps.meta.outputs.image }}:${{ github.sha }}
