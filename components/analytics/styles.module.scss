@@ -202,6 +202,26 @@
   color: #000000;
 }
 
+.analyticsIndicatorShimmer {
+  display: block;
+  width: 220px;
+  max-width: 70%;
+  height: 20px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #eceff1 25%, #f6f7f8 37%, #eceff1 63%);
+  background-size: 400% 100%;
+  animation: analyticsIndicatorShimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes analyticsIndicatorShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
 .analyticsViewTabs {
   display: flex;
   flex-direction: row;

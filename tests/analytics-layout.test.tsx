@@ -214,6 +214,19 @@ describe('AnalyticsMainLayout', () => {
     });
   });
 
+  it('shimmers the heading until an unknown indicator slug has a name', () => {
+    setSearchParams({
+      indicator: 'bogus',
+      'time-period': '2023_01,2023_02',
+      view: 'map',
+    });
+    render(<AnalyticsMainLayout />);
+    const heading = screen.getByRole('heading', { level: 2 });
+    expect(heading).not.toHaveTextContent('bogus');
+    expect(heading).not.toHaveAttribute('title', 'bogus');
+    expect(screen.getByTestId('indicator-heading-shimmer')).toBeInTheDocument();
+  });
+
   it('renders map view with filter and map component', () => {
     render(<AnalyticsMainLayout />);
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
