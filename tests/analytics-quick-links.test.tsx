@@ -140,8 +140,9 @@ jest.mock('@tanstack/react-query', () => ({
 describe('QuickLinks Component', () => {
   afterEach(() => {
     const { states } = jest.requireMock('@/config/site');
-    states.forEach((state: { modules?: unknown }) => {
+    states.forEach((state: { modules?: unknown; status?: string }) => {
       delete state.modules;
+      state.status = 'active';
     });
   });
 
@@ -231,6 +232,32 @@ describe('QuickLinks Component', () => {
       const link = screen.getByRole('link', { name: new RegExp(name, 'i') });
       expect(link).toHaveAttribute('href', `/${slug}`);
     });
+  });
+
+  it('renders an inactive state with the same card layout and a coming soon label', () => {
+    const { states } = jest.requireMock('@/config/site');
+    states[2].status = 'inactive';
+    states[2].modules = [floodModule, heatModule];
+
+    render(<QuickLinks />);
+
+    expect(screen.getByText('Coming Soon')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: /Gamma State/i })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Gamma State' })
+    ).toBeInTheDocument();
+
+    const inactiveCard = screen.getByLabelText('Gamma State, Coming Soon');
+    expect(inactiveCard).toHaveClass(
+      'flex',
+      'h-40',
+      'bg-surfaceDefault',
+      'shadow-elementCard',
+      'flex-row',
+      'lg:h-32'
+    );
   });
 
   it('renders all state cards as active (clickable)', () => {
