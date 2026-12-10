@@ -68,11 +68,29 @@ export const QuickLinks = () => {
             const modules = item.modules ?? [];
             const multiModule = modules.length > 1;
             const activeModules = getActiveModules(item.slug);
+            const name = stateName(item.slug, item.name);
+            const cardClass = cn(
+              'flex h-40 w-full gap-4 rounded-2 bg-surfaceDefault p-4 shadow-elementCard',
+              multiModule
+                ? 'flex-row items-center md:h-40 lg:h-32'
+                : 'flex-col items-center justify-center text-center'
+            );
+
+            const stateIcon = (
+              <Image
+                src={item.icon}
+                alt=""
+                className={cn(
+                  'h-20 w-20 shrink-0 object-contain',
+                  styles.stateIcon
+                )}
+              />
+            );
 
             return (
               <CarouselItem
                 key={item.slug}
-                className="basis-full  md:basis-1/2 lg:basis-1/4"
+                className="basis-full md:basis-1/2 lg:basis-1/4"
               >
                 {item.status === 'active' ? (
                   <Link
@@ -81,24 +99,10 @@ export const QuickLinks = () => {
                       'block w-full no-underline',
                       styles.stateCard
                     )}
-                    aria-label={stateName(item.slug, item.name)}
+                    aria-label={name}
                   >
-                    <div
-                      className={cn(
-                        'flex h-40 w-full gap-4 rounded-2 bg-surfaceDefault p-4 shadow-elementCard',
-                        multiModule
-                          ? 'flex-row items-center md:h-40 lg:h-32'
-                          : 'flex-col items-center justify-center text-center'
-                      )}
-                    >
-                      <Image
-                        src={item.icon}
-                        alt=""
-                        className={cn(
-                          'h-20 w-20 shrink-0 object-contain',
-                          styles.stateIcon
-                        )}
-                      />
+                    <div className={cardClass}>
+                      {stateIcon}
                       <div
                         className={cn(
                           'flex min-w-0 flex-col gap-2',
@@ -106,7 +110,7 @@ export const QuickLinks = () => {
                         )}
                       >
                         <Text variant="headingLg" fontWeight="bold" as="h3">
-                          {stateName(item.slug, item.name)}
+                          {name}
                         </Text>
                         {activeModules.length > 0 && modules.length > 1 && (
                           <>
@@ -141,25 +145,27 @@ export const QuickLinks = () => {
                     </div>
                   </Link>
                 ) : (
-                  <div className="flex h-40 w-full flex-col rounded-2 bg-surfaceSubdued p-4 text-center shadow-elementCard">
-                    <Text
-                      variant="bodyMd"
-                      fontWeight="semibold"
-                      className="w-fit rounded-2 bg-basePureBlack px-3 py-1 text-surfaceDefault"
+                  <div
+                    className={cardClass}
+                    aria-label={`${name}, ${t('comingSoon')}`}
+                  >
+                    {stateIcon}
+                    <div
+                      className={cn(
+                        'flex min-w-0 flex-col gap-2',
+                        multiModule && 'flex-1',
+                        !multiModule && 'items-center'
+                      )}
                     >
-                      {t('comingSoon')}
-                    </Text>
-                    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3">
-                      <Image
-                        src={item.icon}
-                        alt=""
-                        className={cn(
-                          'h-16 w-16 shrink-0 object-contain',
-                          styles.inactiveStateIcon
-                        )}
-                      />
-                      <Text variant="headingLg" fontWeight="bold">
-                        {stateName(item.slug, item.name)}
+                      <Text variant="headingLg" fontWeight="bold" as="h3">
+                        {name}
+                      </Text>
+                      <Text
+                        variant="bodyMd"
+                        fontWeight="semibold"
+                        className="w-fit rounded-2 bg-basePureBlack px-3 py-1 text-surfaceDefault"
+                      >
+                        {t('comingSoon')}
                       </Text>
                     </div>
                   </div>
