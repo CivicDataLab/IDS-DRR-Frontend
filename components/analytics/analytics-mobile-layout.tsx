@@ -24,7 +24,7 @@ import {
 import { getLatestDate } from '@/lib/analytics/utils';
 import { ANALYTICS_VIEWS, routes } from '@/lib/routes';
 import { type JsonScalar } from '@/lib/types';
-import { cn, downloadStateReport } from '@/lib/utils';
+import { downloadStateReport } from '@/lib/utils';
 import Icons from '@/components/icons';
 import { OutputWindowComponent } from './analytics-layout';
 import { ChartView } from './chart-view';
