@@ -186,12 +186,12 @@ export function FilterComp({
   return (
     <>
       <Button
-        className="m-0 ml-auto border-1 border-solid border-[#8C9196]"
+        className="!m-0 flex h-9 w-9 shrink-0 items-center justify-center border-1 border-solid border-[#8C9196] !p-0"
         kind="tertiary"
         onClick={toggleDrawer}
         aria-label={tCommon('filters.trigger')}
       >
-        <Icon source={Icons.filter} />
+        <Icon source={Icons.filter} size={20} stroke={1.5} />
       </Button>
 
       <MobileFilterBox

@@ -294,16 +294,13 @@ export function AnalyticsMobileLayout({
   };
 
   return (
-    <section className="flex h-full flex-col items-center justify-center gap-2 bg-[#FFFF]">
-      <div
-        className={cn(
-          'relative h-[calc(100dvh_-_15vh)] w-full flex-grow flex-col gap-3 overflow-y-scroll',
-          'sm:h-[calc(100dvh_-_120px)] md:h-[calc(100dvh_-_100px)]'
-        )}
-      >
+    <section className="relative flex h-full min-h-0 w-full flex-col overflow-hidden bg-[#FFFF]">
+      <div className="relative min-h-0 w-full flex-1 overflow-hidden">
         {/* <div className="flex w-full flex-grow flex-col overflow-y-scroll"> */}
-        <div className="fixed top-[56px] z-9 flex h-[8vh] min-h-[56px] w-full items-center bg-[#FFFF] px-4 sm:h-[6%] sm:px-6 md:h-[5%] md:px-8">
-          <FactorList currentState={currentSelectedState} />
+        <div className="fixed top-[56px] z-9 flex h-14 w-full min-w-0 items-center gap-2 bg-[#FFFF] px-4">
+          <div className="min-w-0 flex-1">
+            <FactorList currentState={currentSelectedState} />
+          </div>
           <FilterComp
             timePeriod={timePeriod}
             timePeriods={timePeriods}
@@ -327,14 +324,14 @@ export function AnalyticsMobileLayout({
 
       {/* <OutputWindowComponent /> */}
       {isMapView && !isOutputPaneOpen && (
-        <div className="absolute right-6 top-[140px] z-[1001]">
+        <div className="absolute right-4 top-[108px] z-[500]">
           <Button
             kind="tertiary"
             onClick={() => setIsOutputPaneOpen(true)}
-            className="border flex h-8 w-8 items-center justify-center border-borderSubdued bg-surfaceDefault shadow-basicSm"
+            className="!m-0 flex h-9 w-9 items-center justify-center border border-solid border-[#8C9196] bg-surfaceDefault !p-0"
             aria-label={t('detail.open')}
           >
-            <Icon source={Icons.info} />
+            <Icon source={Icons.info} size={20} stroke={1.5} />
           </Button>
         </div>
       )}
@@ -348,21 +345,24 @@ export function AnalyticsMobileLayout({
             onClose={() => setIsOutputPaneOpen(false)}
           />
         ) : (
-          <div className="fixed bottom-[8vh] left-0 right-0 z-[10050] max-h-[70vh] overflow-y-auto border-t-1 border-solid border-borderSubdued bg-surfaceDefault px-4 py-3">
-            <div className="mb-2 flex justify-end">
+          <div className="fixed bottom-16 left-0 right-0 top-[120px] z-[10050] flex flex-col overflow-hidden border-t border-solid border-borderSubdued bg-surfaceDefault px-4 py-3 shadow-basicMd">
+            <div className="mb-2 flex shrink-0 justify-end">
               <Button
                 onClick={() => setIsOutputPaneOpen(false)}
                 kind="tertiary"
+                className="!m-0 flex h-9 w-9 items-center justify-center !p-0"
                 aria-label={t('detail.close')}
               >
-                <Icon source={Icons.cross} />
+                <Icon source={Icons.cross} size={20} stroke={1.5} />
               </Button>
             </div>
-            <AboutIndicator IndicatorData={indicatorListForAbout} />
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <AboutIndicator IndicatorData={indicatorListForAbout} />
+            </div>
           </div>
         ))}
 
-      <div className="sticky bottom-0 flex h-[8vh] w-full flex-row justify-between gap-1 bg-baseIndigoSolid1 p-1 sm:p-2 md:p-3">
+      <div className="flex h-16 w-full min-w-0 shrink-0 flex-row items-center gap-1 overflow-hidden bg-baseIndigoSolid1 px-1">
         {buttons.map((button, index) =>
           button.value === 'more' ? (
             // Render Menu for 'More' button
@@ -371,17 +371,17 @@ export function AnalyticsMobileLayout({
               trigger={
                 <Button
                   size="slim"
-                  className="basis-1/3 border-t-1 py-4"
+                  className="h-full min-w-0 flex-1 basis-0 overflow-hidden !py-1 !mx-0"
                   kind="tertiary"
                 >
                   <div className="flex flex-col items-center justify-center gap-1 bg-baseIndigoSolid1 ">
                     <Icon
                       source={button.icon}
-                      size={24}
-                      stroke={activeButton === button.value ? 3 : 2}
+                      size={20}
+                      stroke={1.5}
                     />
                     <Text
-                      variant="headingMd"
+                      variant="bodySm"
                       fontWeight={
                         activeButton === button.value ? 'bold' : 'medium'
                       }
@@ -434,7 +434,7 @@ export function AnalyticsMobileLayout({
             <Button
               key={index}
               size="slim"
-              className="basis-1/3 border-t-1 py-4"
+              className="h-full min-w-0 flex-1 basis-0 overflow-hidden !py-1 !mx-0"
               kind="tertiary"
               onClick={() => {
                 setActiveButton(button.value);
@@ -444,11 +444,11 @@ export function AnalyticsMobileLayout({
               <div className="flex flex-col items-center justify-center gap-1 bg-baseIndigoSolid1 ">
                 <Icon
                   source={button.icon}
-                  size={24}
-                  stroke={activeButton === button.value ? 3 : 2}
+                  size={20}
+                  stroke={1.5}
                 />
                 <Text
-                  variant="headingMd"
+                  variant="bodySm"
                   fontWeight={activeButton === button.value ? 'bold' : 'medium'}
                   className="text-textSubdued"
                 >

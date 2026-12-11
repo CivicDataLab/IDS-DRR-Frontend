@@ -13,7 +13,7 @@ import Resources from './components/resources';
 export default function Home() {
   return (
     <div className="bg-baseGreenSolid5 ">
-      <div className="inline-flex w-full flex-col items-center ">
+      <div className="flex w-full min-w-0 flex-col items-center">
         {IntroSection
           ? <IntroSection />
           : (heroBackground || heroForeground) && <HeroSection />}
