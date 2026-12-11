@@ -1,8 +1,14 @@
 .Main {
-  max-width: 100vw;
+  max-width: 100%;
   overflow-x: auto;
   flex-grow: 1;
   transition: transform var(--duration-400) ease 0s;
+
+  @media (max-width: 1023px) {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
 }
 .FactorList {
   margin-bottom: 18px;
@@ -62,8 +68,8 @@
 }
 
 .mobileOverlayActive {
-  bottom: 8vh;
-  right: 3px;
+  bottom: 4rem;
+  right: 0;
 }
 
 .expandedOverlay {
@@ -73,9 +79,18 @@
 
 @media (max-width: 1023px) {
   .mobileOverlay {
+    right: 0;
+    left: 0;
     max-width: 100%;
-    min-width: 280px;
-    bottom: 8vh;
+    min-width: 0;
+    width: 100%;
+    bottom: 4rem;
+    /* Sit on the bottom bar and rise over the layer control. */
+    height: calc(100dvh - 120px - 4rem);
+  }
+
+  .expandedOverlay {
+    height: calc(100dvh - 56px - 4rem);
   }
 }
 
@@ -200,6 +215,26 @@
   font-size: 20px;
   line-height: 1.2;
   color: #000000;
+}
+
+.analyticsIndicatorShimmer {
+  display: block;
+  width: 220px;
+  max-width: 70%;
+  height: 20px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #eceff1 25%, #f6f7f8 37%, #eceff1 63%);
+  background-size: 400% 100%;
+  animation: analyticsIndicatorShimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes analyticsIndicatorShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
 }
 
 .analyticsViewTabs {

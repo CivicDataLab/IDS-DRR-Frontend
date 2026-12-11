@@ -44,12 +44,12 @@ export function AnalyticsSideBarLayout({
     >
       {' '}
       {isClient ? (
-        <div className="relative max-h-[calc(100vh_-_60px)] min-h-[calc(100vh_-_60px)] grow flex-row gap-1 overflow-y-hidden md:flex">
+        <div className="relative max-h-[calc(100vh_-_60px)] min-h-[calc(100vh_-_60px)] grow flex-row gap-1 overflow-y-hidden md:flex max-lg:h-[calc(100dvh-56px)] max-lg:max-h-[calc(100dvh-56px)] max-lg:min-h-[calc(100dvh-56px)] max-lg:overflow-hidden">
           <IndicatorListWrapper
             statesList={statesList}
             currentState={currentState}
           />
-          <div className={cn(styles.Main)}>{children}</div>
+          <div className={cn(styles.Main, 'max-lg:h-full max-lg:min-h-0 max-lg:overflow-hidden')}>{children}</div>
         </div>
       ) : (
         <div className="flex h-[100vh] flex-col  place-content-center items-center">

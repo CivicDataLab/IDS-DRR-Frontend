@@ -299,7 +299,7 @@ export function RasterMapComponent({
 
   return (
     <div
-      className={`relative w-full ${isMobile ? 'h-full pt-[8dvh] sm:pt-[7dvh] md:pt-[6dvh]' : 'h-[95vh]'} sm:h-[85vh] md:h-[72vh]`}
+      className={`relative w-full ${isMobile ? 'h-full pt-14' : 'h-[95vh] sm:h-[85vh] md:h-[72vh]'}`}
     >
       {!isOutputPaneOpen && onToggleOutputPane && (
         <div className="absolute right-6 top-20 z-[1000]">

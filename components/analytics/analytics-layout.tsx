@@ -30,7 +30,7 @@ import {
   isModuleViewEnabled,
 } from '@/lib/analytics/module-config';
 import { getRootIndicatorSlug } from '@/lib/analytics/root-indicator';
-import { getFactorNameBySlug, getLatestDate } from '@/lib/analytics/utils';
+import { getLatestDate } from '@/lib/analytics/utils';
 import { GraphQL } from '@/lib/api';
 import { ANALYTICS_VIEWS } from '@/lib/routes';
 import { type JsonScalar } from '@/lib/types';
@@ -628,12 +628,18 @@ export function AnalyticsMainLayout() {
     timePeriodSelected,
   ]);
 
-  // Use the lockstep slug/metadata pair so the header never shows the raw slug
-  // of a newly selected indicator before its name has loaded.
-  const indicatorName = getFactorNameBySlug(
-    renderedIndicatorsData ?? mapIndicatorsData?.data?.indicators,
-    renderedIndicator
-  );
+  // Shimmer until this slug is in the catalogue or its metadata has a real
+  // name. Falling back to the slug flashes "bogus" while those requests run.
+  const headingSlug = searchParams.get('indicator') || rootIndicatorSlug;
+  const verifiedName = findIndicatorInCategoryTree(
+    indicatorsByCategoryData.data?.indicatorsByCategory,
+    headingSlug
+  )?.name;
+  const metaName = (
+    renderedIndicatorsData ?? mapIndicatorsData?.data?.indicators
+  )?.find((factor) => factor.slug === headingSlug)?.name;
+  const indicatorName =
+    verifiedName || (metaName && metaName !== headingSlug ? metaName : '');
 
   const viewTabs = ANALYTICS_VIEWS.filter((tabValue) =>
     isModuleViewEnabled(stateSlug, analyticsModule, tabValue)
@@ -698,9 +704,16 @@ export function AnalyticsMainLayout() {
               <Text
                 as="h2"
                 className={styles.analyticsIndicatorTitle}
-                title={indicatorName}
+                title={indicatorName || undefined}
+                aria-busy={!indicatorName}
               >
-                {indicatorName}
+                {indicatorName || (
+                  <span
+                    className={styles.analyticsIndicatorShimmer}
+                    data-testid="indicator-heading-shimmer"
+                    aria-hidden="true"
+                  />
+                )}
               </Text>
               <TabList className={styles.analyticsViewTabs}>
                 <div className={styles.analyticsViewTabsGroup}>
