@@ -297,7 +297,7 @@ export function AnalyticsMobileLayout({
     <section className="relative flex h-full min-h-0 w-full flex-col overflow-hidden bg-[#FFFF]">
       <div className="relative min-h-0 w-full flex-1 overflow-hidden">
         {/* <div className="flex w-full flex-grow flex-col overflow-y-scroll"> */}
-        <div className="fixed top-[56px] z-9 flex h-14 w-full min-w-0 items-center gap-2 bg-[#FFFF] px-4">
+        <div className="fixed top-[56px] z-9 flex h-14 w-full min-w-0 items-end gap-2 bg-[#FFFF] px-4 pb-0">
           <div className="min-w-0 flex-1">
             <FactorList currentState={currentSelectedState} />
           </div>
@@ -328,7 +328,7 @@ export function AnalyticsMobileLayout({
           <Button
             kind="tertiary"
             onClick={() => setIsOutputPaneOpen(true)}
-            className="!m-0 flex h-9 w-9 items-center justify-center border border-solid border-[#8C9196] bg-surfaceDefault !p-0"
+            className="border !m-0 flex h-9 w-9 items-center justify-center border-solid border-[#8C9196] bg-surfaceDefault !p-0"
             aria-label={t('detail.open')}
           >
             <Icon source={Icons.info} size={20} stroke={1.5} />
@@ -345,7 +345,7 @@ export function AnalyticsMobileLayout({
             onClose={() => setIsOutputPaneOpen(false)}
           />
         ) : (
-          <div className="fixed bottom-16 left-0 right-0 top-[120px] z-[10050] flex flex-col overflow-hidden border-t border-solid border-borderSubdued bg-surfaceDefault px-4 py-3 shadow-basicMd">
+          <div className="border-t fixed bottom-16 left-0 right-0 top-[120px] z-[10050] flex flex-col overflow-hidden border-solid border-borderSubdued bg-surfaceDefault px-4 py-3 shadow-basicMd">
             <div className="mb-2 flex shrink-0 justify-end">
               <Button
                 onClick={() => setIsOutputPaneOpen(false)}
@@ -371,15 +371,11 @@ export function AnalyticsMobileLayout({
               trigger={
                 <Button
                   size="slim"
-                  className="h-full min-w-0 flex-1 basis-0 overflow-hidden !py-1 !mx-0"
+                  className="!mx-0 h-full min-w-0 flex-1 basis-0 overflow-hidden !py-1"
                   kind="tertiary"
                 >
                   <div className="flex flex-col items-center justify-center gap-1 bg-baseIndigoSolid1 ">
-                    <Icon
-                      source={button.icon}
-                      size={20}
-                      stroke={1.5}
-                    />
+                    <Icon source={button.icon} size={20} stroke={1.5} />
                     <Text
                       variant="bodySm"
                       fontWeight={
@@ -434,7 +430,7 @@ export function AnalyticsMobileLayout({
             <Button
               key={index}
               size="slim"
-              className="h-full min-w-0 flex-1 basis-0 overflow-hidden !py-1 !mx-0"
+              className="!mx-0 h-full min-w-0 flex-1 basis-0 overflow-hidden !py-1"
               kind="tertiary"
               onClick={() => {
                 setActiveButton(button.value);
@@ -442,11 +438,7 @@ export function AnalyticsMobileLayout({
               }}
             >
               <div className="flex flex-col items-center justify-center gap-1 bg-baseIndigoSolid1 ">
-                <Icon
-                  source={button.icon}
-                  size={20}
-                  stroke={1.5}
-                />
+                <Icon source={button.icon} size={20} stroke={1.5} />
                 <Text
                   variant="bodySm"
                   fontWeight={activeButton === button.value ? 'bold' : 'medium'}
