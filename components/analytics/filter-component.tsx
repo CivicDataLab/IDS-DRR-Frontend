@@ -186,7 +186,7 @@ export function FilterComp({
   return (
     <>
       <Button
-        className="border !m-0 flex h-9 w-9 shrink-0 items-center justify-center border-solid border-[#8C9196] !p-0"
+        className="border !m-2 flex h-9 w-9 shrink-0 items-center justify-center border-1 border-solid border-[#8C9196] !p-0"
         kind="tertiary"
         onClick={toggleDrawer}
         aria-label={tCommon('filters.trigger')}
