@@ -10,6 +10,38 @@ body {
   background-color: var(--background-solid-subdued);
 }
 
+/* Mobile map chrome: filter, layer, and info share one 36px square and a 16px inset.
+   The details sheet paints above the layer control. */
+@media (max-width: 1023px) {
+  [class*='MapChart-module_LayerSelector'] {
+    top: 8px;
+    right: 16px;
+    left: auto;
+    z-index: 500;
+  }
+
+  [class*='MapChart-module_LayerSelector'] button {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #8c9196;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  [class*='MapChart-module_LayerSelector'] svg {
+    width: 20px !important;
+    height: 20px !important;
+    color: #202223 !important;
+    stroke-width: 1.5 !important;
+  }
+}
+
 .bhashini-plugin-container .bhashini-dropdown-btn-text {
   color: #fff;
   font-size: 14px;

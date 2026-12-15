@@ -178,7 +178,7 @@ export function FactorList({ currentState }: { currentState: State }) {
             value={selectedIndicator}
             onChange={handleChange}
             label=""
-            className="w-[246px] p-2"
+            className="w-full min-w-0 max-w-full p-2"
             name="boundary-select"
             labelInline
             options={

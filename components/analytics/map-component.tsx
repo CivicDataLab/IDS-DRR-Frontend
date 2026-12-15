@@ -432,7 +432,7 @@ export const MapComponent = ({
       <div
         role="application"
         aria-label={tMap('ariaLabel')}
-        className={`relative w-full ${isMobile ? 'h-full pt-[8dvh] sm:pt-[7dvh] md:pt-[6dvh]' : 'h-[95vh]'} sm:h-[85vh] md:h-[72vh]`}
+        className={`relative w-full ${isMobile ? 'h-full pt-14' : 'h-[95vh] sm:h-[85vh] md:h-[72vh]'}`}
       >
         {/* Toggle button just below map layers – always available on desktop when pane is closed */}
         {!isOutputPaneOpen && onToggleOutputPane && (

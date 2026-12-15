@@ -2,10 +2,11 @@
 
 import React, { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
+import { useAnalyticsModule } from '@/hooks/use-analytics-module';
 import { useRouter } from '@/i18n/navigation';
 import { parseDate } from '@internationalized/date';
-import { useTranslations } from 'next-intl';
 import type { CalendarDate, DateValue } from '@internationalized/date';
+import { useTranslations } from 'next-intl';
 import { parseAsString, useQueryState } from 'next-usequerystate';
 import {
   Button,
@@ -18,12 +19,11 @@ import {
 
 import { type State } from '@/config/graphql/analaytics-queries';
 import { analyticsRouteForState } from '@/lib/analytics/build-route';
-import { type AnalyticsView } from '@/lib/routes';
 import { hasSubDistrictSupport } from '@/lib/analytics/module-config';
+import { type AnalyticsView } from '@/lib/routes';
 import { type JsonScalar } from '@/lib/types';
 import { toISODate } from '@/lib/utils';
 import Icons from '@/components/icons';
-import { useAnalyticsModule } from '@/hooks/use-analytics-module';
 import {
   MobileFilterBox,
   MobileFilterContent,
@@ -186,12 +186,12 @@ export function FilterComp({
   return (
     <>
       <Button
-        className="m-0 ml-auto border-1 border-solid border-[#8C9196]"
+        className="border !m-2 flex h-9 w-9 shrink-0 items-center justify-center border-1 border-solid border-[#8C9196] !p-0"
         kind="tertiary"
         onClick={toggleDrawer}
         aria-label={tCommon('filters.trigger')}
       >
-        <Icon source={Icons.filter} />
+        <Icon source={Icons.filter} size={20} stroke={1.5} />
       </Button>
 
       <MobileFilterBox
