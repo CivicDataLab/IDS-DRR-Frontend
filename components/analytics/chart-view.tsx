@@ -133,8 +133,8 @@ export const ChartView = ({
 
     setLoading(true);
     const body = {
-      chart_type:
-        indicator === 'risk-score' ? 'GROUPED_BAR_VERTICAL' : 'BAR_VERTICAL',
+      // DataSpace treats a grouped bar as BAR with more than one y-axis column.
+      chart_type: 'BAR',
       x_axis_column: 'timeperiod',
       // time_column: 'timeperiod',
       x_axis_label: t('chart.axes.timePeriod'),
